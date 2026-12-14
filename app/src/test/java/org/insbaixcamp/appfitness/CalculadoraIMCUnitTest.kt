@@ -1,4 +1,4 @@
-package org.insbaixcamp.appfitness.CalculadoraIMCUnitTest
+package org.insbaixcamp.appfitness
 
 import junit.framework.TestCase.assertEquals
 import org.insbaixcamp.appfitness.utils.CalculadoraIMC
