@@ -106,7 +106,9 @@ jobs:
           profile: pixel_6
           disable-animations: true
           ram-size: 2048M
-          boot-timeout: 600
+          cores: 2
+          disable-spellchecker: true
+          emulator-boot-timeout: 600
           emulator-options: -no-snapshot-load -no-audio -no-window
           script: ./gradlew :app:connectedDebugAndroidTest
 
