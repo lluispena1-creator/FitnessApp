@@ -43,7 +43,7 @@ jobs:
           retention-days: 15
           if-no-files-found: ignore
 
-  lint:
+  android-lint:
     name: Android Lint
     runs-on: ubuntu-latest
 
@@ -75,10 +75,11 @@ jobs:
           retention-days: 15
           if-no-files-found: ignore
 
-  ui-tests:
+  integration-tests:
     name: Proves d'integració
     runs-on: ubuntu-latest
-    needs: [unit-tests, lint]
+    needs: [unit-tests, android-lint]
+    timeout-minutes: 30
 
     steps:
       - name: Descarregar el codi
@@ -109,10 +110,19 @@ jobs:
           emulator-options: -no-snapshot-load -no-audio -no-window
           script: ./gradlew :app:connectedDebugAndroidTest
 
+      - name: Pujar informes de proves instrumentades
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: instrumented-test-reports
+          path: app/build/reports/androidTests/connected/
+          retention-days: 15
+          if-no-files-found: ignore
+
   build-apk:
     name: Generar APK Debug
     runs-on: ubuntu-latest
-    needs: [ui-tests]
+    needs: [integration-tests]
 
     steps:
       - name: Descarregar el codi
@@ -133,7 +143,7 @@ jobs:
       - name: Compilar APK Debug
         run: ./gradlew :app:assembleDebug
 
-      - name: Pujar APK Debug com a artifact
+      - name: Pujar APK Debug com a artefacte
         uses: actions/upload-artifact@v4
         with:
           name: FitnessApp-debug
