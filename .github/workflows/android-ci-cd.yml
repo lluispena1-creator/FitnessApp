@@ -97,6 +97,12 @@ jobs:
       - name: Donar permisos a Gradle
         run: chmod +x gradlew
 
+      - name: Preparar permisos KVM
+        run: |
+          if [ -e /dev/kvm ]; then
+            sudo chmod 666 /dev/kvm || true
+          fi
+
       - name: Executar proves instrumentades a l'emulador
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -104,9 +110,9 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          disable-animations: true
-          ram-size: 2048M
           cores: 2
+          ram-size: 2048M
+          disable-animations: true
           disable-spellchecker: true
           emulator-boot-timeout: 600
           emulator-options: -no-snapshot-load -no-audio -no-window
