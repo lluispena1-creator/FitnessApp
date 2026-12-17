@@ -1,4 +1,4 @@
-# AppFitness 🏋️‍♂️
+# FitnessApp 🏋️‍♂️
 
 Aplicació mòbil de fitness desenvolupada com a projecte acadèmic per al cicle de Desenvolupament d'Aplicacions Multiplataforma (DAM2). L'objectiu principal de l'app és oferir un espai pràctic on gestionar el perfil d'usuari, registrar l'evolució del pes corporal i consultar el càlcul de l'IMC.
 
